@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}WiFi指纹定位系统{% endblock %}</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    {% block head %}{% endblock %}
+</head>
+<body>
+    <nav class="navbar">
+        <div class="nav-brand">WiFi指纹室内定位系统</div>
+        <div class="nav-links">
+            <a href="/" class="{% if request.path == '/' %}active{% endif %}">实时定位</a>
+            <a href="/collect" class="{% if request.path == '/collect' %}active{% endif %}">指纹采集</a>
+            <a href="/admin" class="{% if request.path == '/admin' %}active{% endif %}">管理后台</a>
+            <a href="/report" class="{% if request.path == '/report' %}active{% endif %}">实验报告</a>
+        </div>
+    </nav>
+    <main class="container">
+        {% block content %}{% endblock %}
+    </main>
+    {% block scripts %}{% endblock %}
+</body>
+</html>

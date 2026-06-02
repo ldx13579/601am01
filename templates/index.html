@@ -1,0 +1,78 @@
+{% extends "base.html" %}
+{% block title %}实时定位 - WiFi指纹定位系统{% endblock %}
+{% block content %}
+<div class="page-header">
+    <h1>实时WiFi指纹定位</h1>
+    <p>输入6个AP的RSSI信号强度值，系统将估计您的室内位置</p>
+</div>
+
+<div class="locate-layout">
+    <div class="input-panel">
+        <h3>输入RSSI信号强度 (dBm)</h3>
+        <form id="rssi-form">
+            <div class="rssi-inputs">
+                <div class="input-group">
+                    <label for="ap1">AP1</label>
+                    <input type="number" id="ap1" min="-100" max="-20" value="-37" step="1">
+                </div>
+                <div class="input-group">
+                    <label for="ap2">AP2</label>
+                    <input type="number" id="ap2" min="-100" max="-20" value="-52" step="1">
+                </div>
+                <div class="input-group">
+                    <label for="ap3">AP3</label>
+                    <input type="number" id="ap3" min="-100" max="-20" value="-63" step="1">
+                </div>
+                <div class="input-group">
+                    <label for="ap4">AP4</label>
+                    <input type="number" id="ap4" min="-100" max="-20" value="-70" step="1">
+                </div>
+                <div class="input-group">
+                    <label for="ap5">AP5</label>
+                    <input type="number" id="ap5" min="-100" max="-20" value="-78" step="1">
+                </div>
+                <div class="input-group">
+                    <label for="ap6">AP6</label>
+                    <input type="number" id="ap6" min="-100" max="-20" value="-47" step="1">
+                </div>
+            </div>
+            <button type="submit" class="btn btn-primary">定位</button>
+        </form>
+
+        <div id="result-panel" class="result-panel hidden">
+            <h3>定位结果</h3>
+            <div class="result-item">
+                <span class="label">估计坐标:</span>
+                <span id="result-coords" class="value"></span>
+            </div>
+            <div class="result-item">
+                <span class="label">最近参考点:</span>
+                <span id="result-nearest" class="value"></span>
+            </div>
+            <div class="result-item">
+                <span class="label">环境路径损耗指数:</span>
+                <span id="result-n" class="value"></span>
+            </div>
+            <div class="result-item">
+                <span class="label">异常AP:</span>
+                <span id="result-anomaly" class="value"></span>
+            </div>
+        </div>
+    </div>
+
+    <div class="map-panel">
+        <h3>楼层平面图</h3>
+        <canvas id="floor-map" width="600" height="500"></canvas>
+        <div class="map-legend">
+            <span class="legend-item"><span class="dot dot-blue"></span> AP位置</span>
+            <span class="legend-item"><span class="dot dot-green"></span> 参考点</span>
+            <span class="legend-item"><span class="dot dot-red"></span> 估计位置</span>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script src="{{ url_for('static', filename='js/floormap.js') }}"></script>
+<script src="{{ url_for('static', filename='js/positioning.js') }}"></script>
+{% endblock %}

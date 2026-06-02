@@ -1,0 +1,58 @@
+{% extends "base.html" %}
+{% block title %}管理后台 - WiFi指纹定位系统{% endblock %}
+{% block content %}
+<div class="page-header">
+    <h1>管理员后台</h1>
+    <p>审核用户提交的指纹数据，查看系统统计信息</p>
+</div>
+
+<div id="login-panel" class="login-panel">
+    <h3>管理员登录</h3>
+    <form id="login-form">
+        <div class="input-group">
+            <label for="admin-pass">密码</label>
+            <input type="password" id="admin-pass" placeholder="输入管理员密码">
+        </div>
+        <button type="submit" class="btn btn-primary">登录</button>
+    </form>
+    <div id="login-error" class="error-msg hidden"></div>
+</div>
+
+<div id="admin-content" class="hidden">
+    <div class="admin-tabs">
+        <button class="tab-btn active" data-tab="pending">待审核</button>
+        <button class="tab-btn" data-tab="stats">系统统计</button>
+    </div>
+
+    <div id="tab-pending" class="tab-content active">
+        <h3>待审核指纹提交</h3>
+        <div id="pending-list" class="pending-list">
+            <p class="loading">加载中...</p>
+        </div>
+    </div>
+
+    <div id="tab-stats" class="tab-content hidden">
+        <h3>系统统计</h3>
+        <div class="stats-grid">
+            <div class="stat-card">
+                <h4>指纹库总量</h4>
+                <span id="stat-fingerprints" class="stat-value">-</span>
+            </div>
+            <div class="stat-card">
+                <h4>提交统计</h4>
+                <div id="stat-submissions">-</div>
+            </div>
+        </div>
+
+        <h3>各参考点查询频次</h3>
+        <div id="query-stats-table"></div>
+
+        <h3>自动密度增加事件</h3>
+        <div id="density-events-table"></div>
+    </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script src="{{ url_for('static', filename='js/admin.js') }}"></script>
+{% endblock %}
